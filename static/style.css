@@ -1,0 +1,154 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap');
+
+:root {
+    --primary-color: #00f2ff;
+    --secondary-color: #ff00ff;
+    --background-color: #1a1a2e;
+    --container-bg-color: rgba(20, 20, 40, 0.8);
+    --text-color: #e0e0e0;
+    --header-color: #ffffff;
+    --border-color: var(--primary-color);
+    --shadow-color: var(--secondary-color);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    padding: 2rem;
+    background-image: 
+        radial-gradient(circle at 15% 50%, rgba(0, 242, 255, 0.1), transparent 30%),
+        radial-gradient(circle at 85% 30%, rgba(255, 0, 255, 0.1), transparent 30%);
+    background-size: 100% 100%;
+}
+
+h1 {
+    font-family: 'Orbitron', sans-serif;
+    color: var(--header-color);
+    text-align: center;
+    margin-bottom: 1rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-shadow: 0 0 8px var(--primary-color), 0 0 15px var(--shadow-color);
+    animation: flicker 3s infinite alternate;
+}
+
+@keyframes flicker {
+    0%, 18%, 22%, 25%, 53%, 57%, 100% {
+        text-shadow:
+        0 0 4px var(--primary-color),
+        0 0 11px var(--primary-color),
+        0 0 19px var(--primary-color),
+        0 0 40px var(--shadow-color),
+        0 0 80px var(--shadow-color),
+        0 0 90px var(--shadow-color),
+        0 0 100px var(--shadow-color),
+        0 0 150px var(--shadow-color);
+    }
+    20%, 24%, 55% {        
+        text-shadow: none;
+    }
+}
+
+p {
+    margin-bottom: 1.5rem;
+    text-align: center;
+    max-width: 600px;
+}
+
+.btn {
+    font-family: 'Orbitron', sans-serif;
+    padding: 12px 24px;
+    border: 2px solid var(--primary-color);
+    background: transparent;
+    color: var(--primary-color);
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1rem;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+    margin-bottom: 2rem;
+    box-shadow: 0 0 5px var(--primary-color), inset 0 0 5px var(--primary-color);
+}
+
+.btn:hover, .btn:focus {
+    background: var(--primary-color);
+    color: var(--background-color);
+    box-shadow: 0 0 20px var(--primary-color);
+    transform: translateY(-3px);
+}
+
+#table-container {
+    background: var(--container-bg-color);
+    padding: 1.5rem;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+    width: 90%;
+    max-width: 1200px; /* Aumentar el ancho máximo para la tabla */
+    font-size: 0.9rem;
+    box-shadow: 0 0 15px rgba(0, 242, 255, 0.2), 0 0 10px var(--shadow-color) inset;
+    max-height: 70vh; /* Ajustar altura máxima para desplazamiento */
+    overflow: auto; /* Permitir desplazamiento */
+    animation: fadeIn 1s ease-in-out;
+}
+
+#table-container::-webkit-scrollbar {
+    width: 12px;
+}
+
+#table-container::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+#table-container::-webkit-scrollbar-thumb {
+    background-color: var(--primary-color);
+    border-radius: 20px;
+    border: 3px solid var(--container-bg-color);
+}
+
+#table-container::-webkit-scrollbar-thumb:hover {
+    background-color: var(--secondary-color);
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse; /* Para bordes de tabla tipo Excel */
+    margin-top: 1rem;
+    color: var(--text-color);
+}
+
+.data-table th, .data-table td {
+    border: 1px solid rgba(255, 255, 255, 0.1); /* Bordes suaves */
+    padding: 8px 12px;
+    text-align: left;
+    white-space: nowrap; /* Evitar que el texto se rompa */
+}
+
+.data-table th {
+    background-color: var(--primary-color);
+    color: var(--background-color);
+    position: sticky; /* Encabezado fijo */
+    top: 0;
+    z-index: 10;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 400;
+    text-transform: uppercase;
+}
+
+.data-table tbody tr:nth-child(even) {
+    background-color: rgba(0, 242, 255, 0.05); /* Filas pares con un color diferente */
+}
+
+.data-table tbody tr:hover {
+    background-color: rgba(0, 242, 255, 0.15); /* Efecto hover en las filas */
+}
